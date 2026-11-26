@@ -2146,12 +2146,12 @@ filterNames();
   const pocketPayout = 1;
   // Side awards stay unchanged. Shared 80% RUSH continuation over 15 draws.
   const pachiSettings = [null,
-    {normal:1/12923, high:1-Math.pow(.2,1/15), normalLabel:'12923', highLabel:'9.829'},
-    {normal:1/4034, high:1-Math.pow(.2,1/15), normalLabel:'4034', highLabel:'9.829'},
-    {normal:1/2374, high:1-Math.pow(.2,1/15), normalLabel:'2374', highLabel:'9.829'},
-    {normal:1/2215, high:1-Math.pow(.2,1/15), normalLabel:'2215', highLabel:'9.829'},
-    {normal:1/2066, high:1-Math.pow(.2,1/15), normalLabel:'2066', highLabel:'9.829'},
-    {normal:1/1895, high:1-Math.pow(.2,1/15), normalLabel:'1895', highLabel:'9.829'}
+    {normal:1/545, high:1-Math.pow(.2,1/15), normalLabel:'545', highLabel:'9.829'},
+    {normal:1/670, high:1-Math.pow(.2,1/15), normalLabel:'670', highLabel:'9.829'},
+    {normal:1/495, high:1-Math.pow(.2,1/15), normalLabel:'495', highLabel:'9.829'},
+    {normal:1/425, high:1-Math.pow(.2,1/15), normalLabel:'425', highLabel:'9.829'},
+    {normal:1/345, high:1-Math.pow(.2,1/15), normalLabel:'345', highLabel:'9.829'},
+    {normal:1/215, high:1-Math.pow(.2,1/15), normalLabel:'215', highLabel:'9.829'}
   ];
   // 全訪問者で共通の日替わり設定。日本時間の6・16・26日は6、それ以外は日付から選ぶ。
   function dailyPachiSetting() {
@@ -2166,12 +2166,12 @@ filterNames();
     hash ^= hash >>> 15;
     return (hash >>> 0) % 6 + 1;
   }
-  const premiumPayout = 2500;
+  const premiumPayout = 500;
   const premiumShare = .01;
   const jackpotFestivalPremiumPayout = 500;
   const roundPayoutTables = {
     normal: [{rounds:4,weight:1/3,payout:100},{rounds:10,weight:2/3,payout:150}],
-    rush: [{rounds:4,weight:.2,payout:1500},{rounds:8,weight:.4,payout:1900},{rounds:10,weight:.4,payout:2500}]
+    rush: [{rounds:4,weight:.2,payout:300},{rounds:8,weight:.4,payout:380},{rounds:10,weight:.4,payout:500}]
   };
   const rushSpins = 10;
   const rushBonusSpins = 15;
