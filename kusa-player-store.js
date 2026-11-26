@@ -496,6 +496,14 @@
     a.commonKeys=KusaAmounts.add(KusaAmounts.normalize(a.commonKeys),1);
     p.claimedAnnouncements.push(giftId);
   });}
+  function claimPachiBalanceGift(id) {
+    return patchTransaction(id, player => {
+      const giftId = '20261127-pachi-balance';
+      if (player.claimedAnnouncements.includes(giftId)) return 'このデータでは受け取り済みです。';
+      player.grass = KusaAmounts.add(player.grass, 5000);
+      player.claimedAnnouncements.push(giftId);
+    });
+  }
   function claimWelcomeBonus(id) {return patchTransaction(id,(p,a)=>{
     if(!p.welcomeBonus.eligible||p.welcomeBonus.claimed)return '初回ボーナスの対象ではないか、すでに受け取り済みです。';
     p.grass=KusaAmounts.add(p.grass,1000);a.chips=KusaAmounts.add(KusaAmounts.normalize(a.chips),500);p.welcomeBonus.claimed=true;
@@ -503,7 +511,7 @@
 
   window.KusaPlayerStore = Object.freeze({
     spoilerStatus,purchaseSpoiler,useSpoiler,claimPatchGift,claimCommonKeyGift,claimWelcomeBonus,
-    claimLaunchGift,
+    claimLaunchGift,claimPachiBalanceGift,
     exchangeGrassForTicket,
     key: KEY,
     read: () => exportData(),
