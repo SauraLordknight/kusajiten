@@ -542,7 +542,7 @@
             <li><strong>まずは発射：</strong>1・5・10草パチから掛け金を選び、ハンドルで強さを調整して発射します。1発につき掛け金と同じ数の球を消費します。</li>
             <li><strong>入賞と待機：</strong>左右の入賞口と中央のSTARTで球を獲得します。START受付は回転中を含め最大4個で、待機表示は個数と順番だけを示します。各回転の消化開始時に、その時点のモード・設定で抽選します。期待度演出は回転中の液晶だけに表示し、激アツ演出で外れた場合は受付時の掛け金1発分を返球します。未消化分と進行中の回転は保存され、再開時に引き継ぎます。</li>
             <li><strong>START連続入賞：</strong>10秒以内に続けてSTARTへ入れると継続。3回連続入賞達成時にSTART賞球が掛け金1球分増加し、5・10・20回連続入賞で演出が変化します。</li>
-            <li><strong>大当たり後：</strong>通常大当たり後は10回転の草ST。ST中の大当たり、超大当たり、ジャックポット後は15回転の草RUSHに入ります。終了後は5回転の草時短となり、START賞球が掛け金1球分増えます。1草パチの払い出しは通常4Rが100球・10Rが150球、ST・RUSH中4Rが1,500球・8Rが1,900球・10Rが2,500球、超大当たりが2,500球です。5草・10草パチではそれぞれ5倍・10倍になります。ST中の引き戻し率は約65.8％、RUSHの継続率は約80％で、RUSH中に当たるたび残り15回転に戻ります。JP祭以外では、ジャックポットを除く当たりの1％が超大当たりです。</li>
+            <li><strong>大当たり後：</strong>通常大当たり後は10回転の草ST。ST中の大当たり、超大当たり、ジャックポット後は15回転の草RUSHに入ります。終了後は5回転の草時短となり、START賞球が掛け金1球分増えます。<span id="pachiAwardSummary">1草パチの払い出しは通常4Rが100球・10Rが150球、ST・RUSH中は4Rが300球・8Rが380球・10Rが500球、超大当たりは500球です。</span>5草・10草パチではそれぞれ5倍・10倍になります。ST中の引き戻し率は約65.8％、RUSHの継続率は約80％で、RUSH中に当たるたび残り15回転に戻ります。JP祭以外では、ジャックポットを除く当たりの1％が超大当たりです。</li>
             <li><strong>モード抽選：</strong>開始時は通常45％・夜25％・お祭り15％・闇鍋12％・ぷゆゆラッシュ3％で抽選。通常抽選中のSTARTを15回消化すると、次のSTARTで継続を判定します。</li>
             <li><strong>モード継続：</strong>継続率は通常35％、夜・お祭り・闇鍋50％、ぷゆゆラッシュ20％。成功すると同じモードを15回転延長し、継続回数を表示します。失敗すると現在以外のモードへ切り替わります。草ST・草RUSH・草時短・ジャックポット祭中は判定を休止し、終了後の次のSTARTで判定します。</li>
             <li><strong>各モードの効果：</strong>サイド入賞は掛け金1球分、STARTは基本1球分。夜の草むらはチャンス草ランプが少し出やすく、お祭りはSTART賞球が掛け金1球分増加。闇鍋はSTART賞球が掛け金0〜2球分変動します。ぷゆゆラッシュは球が🥺だけになり、START賞球が掛け金1球分増加。通常時の当たり確率は1.5倍、ST/RUSH中は高確率です。釘の配置はどのモードも同じです。</li>
@@ -5270,6 +5270,8 @@ filterNames();
     const high=pachiSettings[1].high;
     $('pachiProbabilityHelp').textContent='全段階の基礎確率です。今日適用中の段階は表示しません。通常の確率は超大当たりを含み、ジャックポットを含みません。ぷゆゆラッシュの通常時は1.5倍です。STは'+rushSpins+'回、RUSHは'+rushBonusSpins+'回で、通常抽選による引き戻し率はST '+percent(1-Math.pow(1-high,rushSpins))+'、RUSH '+percent(1-Math.pow(1-high,rushBonusSpins))+'です。毎回独立した抽選のため、当選や獲得球数は保証されません。';
     const awards=table=>table.map(row=>row.rounds+'R '+row.payout.toLocaleString('ja-JP')+'球（'+percent(row.weight)+'）').join('、');
+    const awardSummary = table => table.map(({rounds, payout}) => `${rounds}Rが${payout.toLocaleString('ja-JP')}球`).join('・');
+    $('pachiAwardSummary').textContent = `1草パチの払い出しは通常${awardSummary(roundPayoutTables.normal)}、ST・RUSH中は${awardSummary(roundPayoutTables.rush)}、超大当たりは${premiumPayout.toLocaleString('ja-JP')}球です。`;
     $('pachiAwardHelp').textContent='1草パチでの内訳：通常当たりは'+awards(roundPayoutTables.normal)+'。ST・RUSH中は'+awards(roundPayoutTables.rush)+'。JP祭以外ではジャックポットを除く当たりの'+percent(premiumShare)+'が超大当たりで'+premiumPayout.toLocaleString('ja-JP')+'球、JP祭の超大当たりは'+jackpotFestivalPremiumPayout.toLocaleString('ja-JP')+'球です。5草・10草パチでは賞球がそれぞれ5倍・10倍になります。';
   }
   renderPachiProbabilityHelp();
